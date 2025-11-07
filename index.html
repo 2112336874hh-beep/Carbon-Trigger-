@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carbon Trigger (v3 - Debug)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>My Carbon Trigger (v3 - Debug)</h1>
+
+    <form id="configForm">
+      <label>API Key
+        <input id="apiKey" type="password" placeholder="auth-token (paste here)">
+      </label>
+
+      <div class="row">
+        <label>Preset Zones
+          <select id="preset">
+            <option value="">-- Select --</option>
+            <option value="KR">Korea (KR)</option>
+            <option value="US-CAL-CISO">USA California ISO (US-CAL-CISO)</option>
+            <option value="JP">Japan (JP)</option>
+          </select>
+        </label>
+        <span class="or">or</span>
+        <label>Custom Zone
+          <input id="zone" type="text" placeholder="e.g., DE, FR, US-NY-NYIS">
+        </label>
+      </div>
+
+      <button id="saveBtn" type="submit">Save & Fetch</button>
+    </form>
+
+    <div id="loading" class="hidden">Loading...</div>
+    <div id="errors" class="error hidden"></div>
+
+    <section id="results" class="hidden">
+      <h2>Latest Result</h2>
+      <p>Zone: <strong id="myzone"></strong></p>
+      <p id="usage"></p>
+      <p id="fossilfuel"></p>
+    </section>
+
+    <section id="recent" class="hidden">
+      <h2>Recent (last 3)</h2>
+      <ul id="recentList"></ul>
+    </section>
+
+    <footer>
+      <button id="fetchBtn" type="button">Fetch Latest</button>
+      <button id="testBtn" type="button">Test (Mock)</button>
+      <button id="resetBtn" type="button">Reset</button>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
